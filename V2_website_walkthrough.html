@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch Point Battle | NFL Big Data Bowl 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a1a;
+            --secondary: #12122a;
+            --accent-blue: #0066cc;
+            --accent-red: #cc3333;
+            --accent-gold: #d4af37;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --success: #28a745;
+            --nfl-blue: #013369;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--primary);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header - NFL Style */
+        .header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(180deg, var(--nfl-blue) 0%, var(--primary) 100%);
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 20px;
+            background: rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-tab {
+            padding: 12px 28px;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-tab.active {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary);
+        }
+
+        /* Content Sections */
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 25px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            font-size: 2.4rem;
+            margin-bottom: 25px;
+            color: var(--text-light);
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 20px;
+        }
+
+        .section h3 {
+            font-size: 1.4rem;
+            margin: 35px 0 18px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-highlight {
+            border-left: 5px solid var(--accent-gold);
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0.2) 100%);
+        }
+
+        /* The Football Question - Tom Bliss Style */
+        .football-question {
+            background: linear-gradient(135deg, var(--nfl-blue) 0%, #001a33 100%);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .football-question h3 {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .football-question .question {
+            font-size: 2rem;
+            color: var(--text-light);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .stat-number.green { color: var(--success); }
+        .stat-number.red { color: var(--accent-red); }
+        .stat-number.blue { color: var(--accent-blue); }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Image Container */
+        .image-container {
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .image-container .caption {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        /* Battle Meter Demo */
+        .battle-meter-container {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .battle-meter {
+            background: #222;
+            border-radius: 8px;
+            height: 45px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #444;
+        }
+
+        .battle-meter-fill {
+            height: 100%;
+            transition: all 0.5s ease;
+        }
+
+        .battle-meter-center {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .battle-meter-indicator {
+            position: absolute;
+            top: -12px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 16px solid var(--accent-gold);
+            transition: left 0.5s ease;
+            z-index: 3;
+        }
+
+        .battle-meter-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .battle-meter-labels .defense { color: var(--accent-red); }
+        .battle-meter-labels .offense { color: var(--accent-blue); }
+        .battle-meter-labels .status { color: var(--accent-gold); }
+
+        /* Demo Controls */
+        .demo-controls {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .demo-btn {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .demo-btn.active {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary);
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .data-table th {
+            background: rgba(212,175,55,0.2);
+            color: var(--accent-gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            height: 22px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: width 1s ease;
+        }
+
+        .progress-fill.high { background: linear-gradient(90deg, var(--success), #34ce57); }
+        .progress-fill.medium { background: linear-gradient(90deg, #e67e22, #f39c12); }
+        .progress-fill.low { background: linear-gradient(90deg, var(--accent-red), #e74c3c); }
+
+        /* Key Insight Box - Tom Bliss Style */
+        .insight-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0.3) 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .insight-icon {
+            background: var(--accent-gold);
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .insight-content strong {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .insight-content p {
+            margin: 8px 0 0;
+            color: var(--text-gray);
+        }
+
+        /* Hero Play Cards */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .hero-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-card.catch {
+            border-color: var(--success);
+        }
+
+        .hero-card.incomplete {
+            border-color: var(--accent-red);
+        }
+
+        .hero-card .header-bar {
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-card.catch .header-bar {
+            background: linear-gradient(90deg, var(--success), #218838);
+            color: white;
+        }
+
+        .hero-card.incomplete .header-bar {
+            background: linear-gradient(90deg, var(--accent-red), #a02828);
+            color: white;
+        }
+
+        .hero-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .hero-card .info {
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero-card .stats-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card .stat-item {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .hero-card .stat-item .label {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-card .stat-item .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: rgba(0,102,204,0.15);
+            border-left: 4px solid var(--accent-blue);
+            padding: 25px 30px;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-gray);
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-gold), #c9a227);
+            color: var(--primary);
+            padding: 16px 45px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 25px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, var(--primary) 0%, #000 100%);
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer p {
+            color: var(--text-gray);
+        }
+
+        .footer .brand {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2rem; }
+            .nav-tab { padding: 10px 18px; font-size: 0.85rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-grid { grid-template-columns: 1fr; }
+            .football-question .question { font-size: 1.5rem; }
+        }
+
+        /* Coach Application Box - Tom Bliss Favorite */
+        .coach-box {
+            background: linear-gradient(135deg, rgba(1,51,105,0.3) 0%, rgba(0,0,0,0.4) 100%);
+            border: 2px solid var(--nfl-blue);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .coach-box h4 {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .coach-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .coach-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .coach-box li:last-child {
+            border-bottom: none;
+        }
+
+        .coach-box .bullet {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>CATCH POINT BATTLE</h1>
+        <p class="tagline">Who Wins the Race to the Ball?</p>
+        <span class="badge">NFL BIG DATA BOWL 2026 | BROADCAST TRACK</span>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="intro">The Question</button>
+        <button class="nav-tab" data-tab="metric">The Metric</button>
+        <button class="nav-tab" data-tab="validation">The Proof</button>
+        <button class="nav-tab" data-tab="insights">Insights</button>
+        <button class="nav-tab" data-tab="broadcast">Broadcast</button>
+        <button class="nav-tab" data-tab="conclusion">Impact</button>
+    </nav>
+
+    <!-- Content -->
+    <main class="content">
+
+        <!-- INTRO SECTION -->
+        <section id="intro" class="section active">
+            <h2>The Football Question</h2>
+
+            <!-- THE FOOTBALL QUESTION - Tom Bliss Style -->
+            <div class="football-question">
+                <h3>EVERY PASS CREATES A RACE</h3>
+                <p class="question">Who's winning the battle to the catch point while the ball is still in the air?</p>
+            </div>
+
+            <p>The moment the quarterback releases the ball, a high-stakes race begins. The receiver sprints toward where the ball will land. Defenders converge. This battle unfolds in fractions of seconds and determines completions, interceptions, and game outcomes.</p>
+
+            <p><strong>The problem:</strong> Nobody can see this race. Broadcasts show the result, never the battle.</p>
+
+            <h3>What Broadcasts Show Today</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Separation at Catch</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Player Speed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Closing Velocity</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number red">X</div>
+                    <div class="stat-label">Mid-Air Battle</div>
+                </div>
+            </div>
+
+            <h3>Where Passes Are Targeted</h3>
+            <div class="image-container">
+                <img src="images/ball_landing_distribution.png" alt="Ball Landing Distribution">
+                <p class="caption">14,107 pass targets across the 2023 season - where receivers and defenders race to</p>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-icon">!</div>
+                <div class="insight-content">
+                    <strong>The Gap in Broadcast Analytics</strong>
+                    <p>Current metrics tell you what happened. We built a metric that shows you who was winning while it was happening.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- METRIC SECTION -->
+        <section id="metric" class="section">
+            <h2>The Catch Point Battle Index</h2>
+
+            <div class="card card-highlight">
+                <h3>One Simple Question, Every Frame</h3>
+                <p style="font-size: 1.2rem; color: var(--text-light);"><strong>Who is closer to where the ball will land?</strong></p>
+
+                <div style="background: rgba(0,0,0,0.4); padding: 20px; border-radius: 10px; margin: 25px 0; font-family: 'Courier New', monospace; font-size: 1.2rem; text-align: center;">
+                    Gap = Distance(Defender to Landing) - Distance(Receiver to Landing)
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number blue">+</div>
+                        <div class="stat-label">Positive Gap = Receiver Winning</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number red">-</div>
+                        <div class="stat-label">Negative Gap = Defender Winning</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Interactive Battle Meter</h3>
+            <p>Click to see how the meter responds to different game situations:</p>
+
+            <div class="battle-meter-container">
+                <div class="demo-controls">
+                    <button class="demo-btn active" onclick="setMeter(75, '+3.5 yds - Receiver Leading')">Offense Wins</button>
+                    <button class="demo-btn" onclick="setMeter(50, '0 yds - Contested')">Contested</button>
+                    <button class="demo-btn" onclick="setMeter(25, '-2.8 yds - Defender Closing')">Defense Wins</button>
+                </div>
+
+                <div style="position: relative; padding-top: 25px;">
+                    <div class="battle-meter" id="battleMeter">
+                        <div class="battle-meter-fill" id="meterFill" style="width: 75%; background: linear-gradient(90deg, #222 50%, var(--accent-blue) 50%);"></div>
+                        <div class="battle-meter-center"></div>
+                    </div>
+                    <div class="battle-meter-indicator" id="meterIndicator" style="left: 75%;"></div>
+                    <div class="battle-meter-labels">
+                        <span class="defense">DEFENSE</span>
+                        <span class="status" id="meterStatus">+3.5 yds - Receiver Leading</span>
+                        <span class="offense">OFFENSE</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Battle Meter States</h3>
+            <div class="image-container">
+                <img src="images/battle_meter_states.png" alt="Battle Meter States">
+                <p class="caption">The Battle Meter showing all three game states: Offense Winning, Contested, Defense Winning</p>
+            </div>
+
+            <h3>Derived Metrics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" style="font-size: 1.8rem;">Lead %</div>
+                    <div class="stat-label">Percentage of frames where receiver is closer to landing point</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="font-size: 1.8rem;">CPBI</div>
+                    <div class="stat-label">Gap in yards at the moment of catch/incompletion</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALIDATION SECTION -->
+        <section id="validation" class="section">
+            <h2>The Proof: It Predicts Outcomes</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">14,107</div>
+                    <div class="stat-label">Passes Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">160,346</div>
+                    <div class="stat-label">Frame-Level Records</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">r = 0.41</div>
+                    <div class="stat-label">Correlation with Catch</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">p < 0.001</div>
+                    <div class="stat-label">Highly Significant</div>
+                </div>
+            </div>
+
+            <h3>Validation Charts</h3>
+            <div class="image-container">
+                <img src="images/validation_charts.png" alt="Validation Charts">
+                <p class="caption">Three-panel validation: Lead% vs Catch Rate, CPBI Distribution by Outcome, EPA Correlation</p>
+            </div>
+
+            <h3>Lead Percentage vs. Catch Rate</h3>
+            <p>The higher the percentage of frames a receiver leads the race, the more likely they catch the ball:</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Lead %</th>
+                        <th>Catch Rate</th>
+                        <th>EPA</th>
+                        <th>Plays</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>80-100%</strong></td>
+                        <td><strong style="color: var(--success);">76.2%</strong></td>
+                        <td style="color: var(--success);">+0.39</td>
+                        <td>10,071</td>
+                        <td><div class="progress-bar"><div class="progress-fill high" style="width: 76%;">76%</div></div></td>
+                    </tr>
+                    <tr>
+                        <td>60-80%</td>
+                        <td>48.7%</td>
+                        <td>+0.09</td>
+                        <td>1,160</td>
+                        <td><div class="progress-bar"><div class="progress-fill medium" style="width: 49%;">49%</div></div></td>
+                    </tr>
+                    <tr>
+                        <td>40-60%</td>
+                        <td>42.9%</td>
+                        <td>-0.04</td>
+                        <td>597</td>
+                        <td><div class="progress-bar"><div class="progress-fill medium" style="width: 43%;">43%</div></div></td>
+                    </tr>
+                    <tr>
+                        <td>20-40%</td>
+                        <td>32.0%</td>
+                        <td>-0.28</td>
+                        <td>281</td>
+                        <td><div class="progress-bar"><div class="progress-fill low" style="width: 32%;">32%</div></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>0-20%</strong></td>
+                        <td><strong style="color: var(--accent-red);">22.8%</strong></td>
+                        <td style="color: var(--accent-red);">-0.58</td>
+                        <td>158</td>
+                        <td><div class="progress-bar"><div class="progress-fill low" style="width: 23%;">23%</div></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-box">
+                <div class="insight-icon">3x</div>
+                <div class="insight-content">
+                    <strong>Key Finding: 76% vs 23%</strong>
+                    <p>When receivers lead 80%+ of the race, they catch the ball 76% of the time. When they lead less than 20%, only 23%. That's a <strong>3.3x difference</strong>.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-icon">EPA</div>
+                <div class="insight-content">
+                    <strong>Expected Points Added Alignment</strong>
+                    <p>Plays where offense wins the race: <strong>+0.39 EPA</strong>. Plays where defense wins: <strong>-0.58 EPA</strong>. The metric directly correlates with winning.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSIGHTS SECTION -->
+        <section id="insights" class="section">
+            <h2>What the Data Reveals</h2>
+
+            <h3>Leaderboard: Who Wins the Race?</h3>
+            <div class="image-container">
+                <img src="images/leaderboard_chart.png" alt="Leaderboard Chart">
+                <p class="caption">Top 10 receivers by average Lead Percentage (minimum 20 targets)</p>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Lead %</th>
+                        <th>Avg CPBI</th>
+                        <th>Catch Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td><strong>Jaylen Warren</strong></td><td>99.5%</td><td>+3.12</td><td>79%</td></tr>
+                    <tr><td>2</td><td><strong>Austin Hooper</strong></td><td>99.0%</td><td>+2.91</td><td>76%</td></tr>
+                    <tr><td>3</td><td><strong>Chuba Hubbard</strong></td><td>98.9%</td><td>+5.03</td><td>90%</td></tr>
+                    <tr><td>4</td><td><strong>Joe Mixon</strong></td><td>98.9%</td><td>+4.22</td><td>76%</td></tr>
+                    <tr><td>5</td><td><strong>Christian McCaffrey</strong></td><td>98.2%</td><td>+3.47</td><td>85%</td></tr>
+                </tbody>
+            </table>
+
+            <div class="insight-box">
+                <div class="insight-icon">RB</div>
+                <div class="insight-content">
+                    <strong>Running Backs Dominate</strong>
+                    <p>The top race winners are primarily RBs catching passes out of the backfield. Short routes = maximum separation. This confirms football intuition with data.</p>
+                </div>
+            </div>
+
+            <h3>Separation by Route Type</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Avg CPBI</th>
+                        <th>Catch Rate</th>
+                        <th>Battle Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>SCREEN</td><td style="color: var(--success);">+4.60 yds</td><td>83%</td><td>Easy Win</td></tr>
+                    <tr><td>FLAT</td><td style="color: var(--success);">+4.25 yds</td><td>82%</td><td>Easy Win</td></tr>
+                    <tr><td>HITCH</td><td>+1.92 yds</td><td>76%</td><td>Moderate</td></tr>
+                    <tr><td>SLANT</td><td>+1.57 yds</td><td>71%</td><td>Moderate</td></tr>
+                    <tr><td>POST</td><td style="color: var(--accent-red);">+1.09 yds</td><td>55%</td><td>Tight Battle</td></tr>
+                    <tr><td>GO</td><td style="color: var(--accent-red);">+0.64 yds</td><td>41%</td><td>Tight Battle</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Man vs Zone Coverage</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number blue">+2.29</div>
+                    <div class="stat-label">Zone Coverage<br>Avg CPBI</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number red">+1.40</div>
+                    <div class="stat-label">Man Coverage<br>Avg CPBI</div>
+                </div>
+            </div>
+            <p style="text-align: center;">Zone coverage provides more separation - defenders cover areas, not players directly.</p>
+
+            <!-- COACH APPLICATION - Tom Bliss Style -->
+            <div class="coach-box">
+                <h4>What Coaches Can Do With This</h4>
+                <ul>
+                    <li><span class="bullet">1.</span> <strong>Route Design:</strong> Identify which route combinations create highest CPBI against specific coverages</li>
+                    <li><span class="bullet">2.</span> <strong>Personnel:</strong> Match high Lead% receivers against tight man coverage</li>
+                    <li><span class="bullet">3.</span> <strong>Game Planning:</strong> Track opponent defenders' closing efficiency to find weak links</li>
+                    <li><span class="bullet">4.</span> <strong>Practice:</strong> Drill routes that maximize catch point advantage</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BROADCAST SECTION -->
+        <section id="broadcast" class="section">
+            <h2>Broadcast Application</h2>
+
+            <div class="card card-highlight">
+                <h3>How It Would Appear on TV</h3>
+                <ol style="color: var(--text-gray); line-height: 2.2; padding-left: 20px;">
+                    <li><strong>During Replay:</strong> Battle Meter appears in corner as ball is released</li>
+                    <li><strong>Real-Time Updates:</strong> Indicator swings left (defense) or right (offense) at 10 FPS</li>
+                    <li><strong>At Catch Point:</strong> Final stats display: "Lead: 73% | Gap: +2.8 yds"</li>
+                    <li><strong>Commentator Cue:</strong> "Watch the Battle Meter - he's winning the race!"</li>
+                </ol>
+            </div>
+
+            <div class="quote-box">
+                "Watch the Battle Meter here - Evans leads the race from the moment of the throw, maintaining a steady advantage. At the catch point, he's got 17 yards of separation. That's why this was an easy touchdown. The meter told us before Evans even touched the ball."
+            </div>
+
+            <h3>Why This Works for Broadcast</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">SIMPLE</div>
+                    <div class="stat-label">Anyone understands<br>"who's winning"</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">FAST</div>
+                    <div class="stat-label">Updates at<br>10 frames/second</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">DRAMA</div>
+                    <div class="stat-label">Creates tension<br>as indicator swings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">NEW</div>
+                    <div class="stat-label">No broadcast<br>shows this today</div>
+                </div>
+            </div>
+
+            <h3>Hero Play Animations</h3>
+            <div class="hero-grid">
+                <div class="hero-card catch">
+                    <div class="header-bar">HERO CATCH: MIKE EVANS</div>
+                    <img src="images/hero_catch.gif" alt="Mike Evans Catch Animation">
+                    <div class="info">
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="label">Lead %</div>
+                                <div class="value" style="color: var(--success);">94%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="label">Gap</div>
+                                <div class="value" style="color: var(--success);">+17.0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="label">Result</div>
+                                <div class="value" style="color: var(--success);">TD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-card incomplete">
+                    <div class="header-bar">HERO INCOMPLETE: TY MONTGOMERY</div>
+                    <img src="images/hero_incomplete.gif" alt="Ty Montgomery Incomplete Animation">
+                    <div class="info">
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="label">Lead %</div>
+                                <div class="value" style="color: var(--accent-red);">0%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="label">Gap</div>
+                                <div class="value" style="color: var(--accent-red);">-19.5</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="label">Result</div>
+                                <div class="value" style="color: var(--accent-red);">INC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION SECTION -->
+        <section id="conclusion" class="section">
+            <h2>The Impact</h2>
+
+            <div class="card card-highlight">
+                <p style="font-size: 1.4rem; color: var(--text-light); text-align: center; line-height: 1.6;">The Catch Point Battle Index transforms an invisible race into visible drama. For the first time, fans can see who's winning while the ball is still in the air.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="images/cover_image.png" alt="Catch Point Battle Cover">
+                <p class="caption">The Catch Point Battle - See Who's Winning</p>
+            </div>
+
+            <h3>What We Achieved</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Validated<br>(r = 0.41)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Predictive<br>(76% vs 23%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Football-Intuitive<br>Results</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">OK</div>
+                    <div class="stat-label">Broadcast-Ready<br>Visualization</div>
+                </div>
+            </div>
+
+            <h3>Who Benefits</h3>
+            <div class="coach-box">
+                <h4>Value for Every Stakeholder</h4>
+                <ul>
+                    <li><span class="bullet">FANS</span> See the mid-air battle they've never seen before</li>
+                    <li><span class="bullet">TV</span> New talking point with real data behind it</li>
+                    <li><span class="bullet">COACHES</span> Quantify separation schemes and route effectiveness</li>
+                    <li><span class="bullet">NFL</span> Novel broadcast element that enhances viewing experience</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; padding: 40px;">
+                <p style="font-size: 1.6rem; color: var(--text-light); margin-bottom: 15px;">Every pass is a race. Every race has a winner.</p>
+                <p style="font-size: 2.5rem; color: var(--accent-gold); font-weight: 900; letter-spacing: 2px;">NOW YOU CAN SEE IT.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="brand">CATCH POINT BATTLE</p>
+        <p>NFL Big Data Bowl 2026 | Broadcast Visualization Track</p>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-tab')).classList.add('active');
+                window.scrollTo({ top: 200, behavior: 'smooth' });
+            });
+        });
+
+        // Battle Meter Demo
+        function setMeter(percent, status) {
+            document.getElementById('meterFill').style.width = percent + '%';
+            document.getElementById('meterIndicator').style.left = percent + '%';
+            document.getElementById('meterStatus').textContent = status;
+            document.querySelectorAll('.demo-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const fill = document.getElementById('meterFill');
+            if (percent > 50) {
+                fill.style.background = 'linear-gradient(90deg, #222 50%, var(--accent-blue) 50%)';
+            } else if (percent < 50) {
+                fill.style.background = 'linear-gradient(90deg, var(--accent-red) ' + percent + '%, #222 ' + percent + '%)';
+            } else {
+                fill.style.background = '#222';
+            }
+        }
+    </script>
+</body>
+</html>
